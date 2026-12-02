@@ -104,7 +104,7 @@ def main():
                 msg = f"[{boss['name']}] 출현 5분 전입니다! ({time_str})"
                 send_discord_webhook(msg)
                 
-            # 정각 (5초 이내) 알림
+            # 정각 (1초 이내) 알림
             elif 0 <= diff_sec <= 2 and key_0m not in alerted_keys:
                 alerted_keys.add(key_0m)
                 msg = f"[{boss['name']}]보스가 출현했습니다! ⚔️"
