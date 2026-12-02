@@ -82,8 +82,8 @@ def get_next_spawn(boss, now):
     return best_date, best_time_str
 
 def main():
-    print("🚀 ㅋㅋ서버 백그라운드 보스 알림 봇이 시작되었습니다.")
-    send_discord_webhook("🟢 **[ㅋㅋ서버] 보스 알림 봇이 켜졌습니다!**")
+    print("ㅋㅋ서버 백그라운드 보스 알림 봇이 시작되었습니다")
+    send_discord_webhook("보스 알림 봇이 켜졌습니다")
 
     while True:
         now = datetime.now()
