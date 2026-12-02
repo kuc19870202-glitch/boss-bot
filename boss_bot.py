@@ -31,7 +31,7 @@ BOSS_DATA = [
     { "id": 4, "name": "커츠(본토)", "days": [1,3,5], "times": ["10:00", "22:00"] },
     { "id": 5, "name": "피닉스", "days": [1,5,0], "times": ["15:00", "23:00"] },
     { "id": 6, "name": "거대 여왕개미", "days": [2,4,0], "times": ["12:00", "20:00"] },
-    { "id": 7, "name": "카스파", "days": [0,1,2,3,4,5,6], "times": ["01:20", "05:00", "09:00", "13:00", "17:00", "21:00"] },
+    { "id": 7, "name": "카스파", "days": [0,1,2,3,4,5,6], "times": ["01:24", "05:00", "09:00", "13:00", "17:00", "21:00"] },
     { "id": 8, "name": "네크로맨서", "days": [0,1,2,3,4,5,6], "times": ["02:00", "06:00", "10:00", "14:00", "18:00", "22:00"] },
     { "id": 9, "name": "베레스", "days": [0,1,2,3,4,5,6], "times": ["04:00", "16:00"] },
     { "id": 10, "name": "거인 모닝스타", "days": [2,4], "times": ["09:00", "19:00"] },
@@ -105,25 +105,22 @@ def main():
             diff_sec = int((next_date - now).total_seconds())
             
             key_5m = f"{boss['id']}_{int(next_date.timestamp())}_5m"
-            key_0m = f"{boss['id']}_{int(next_date.timestamp())}_0m"
+            key_1m = f"{boss['id']}_{int(next_date.timestamp())}_1m"
             
             # 5분 전 (300초) 알림
             if diff_sec == 300 and key_5m not in alerted_keys:
                 alerted_keys.add(key_5m)
-                msg = f"[{boss['name']}]출현 5분 전 입니다! ({time_str})"
+                msg = f"⚠️ [{boss['name']}] 출현 5분 전입니다! ({time_str})"
                 send_discord_webhook(msg)
                 
-            # 정각 (1초 이내) 알림
-            elif 0 <= diff_sec <= 2 and key_0m not in alerted_keys:
-                alerted_keys.add(key_0m)
-                msg = f"[{boss['name']}]보스가 출현 했습니다"
+            # 1분 전 (60초) 알림
+            elif diff_sec == 60 and key_1m not in alerted_keys:
+                alerted_keys.add(key_1m)
+                msg = f"🚨 [{boss['name']}] 출현 1분 전입니다! 준비하세요!"
                 send_discord_webhook(msg)
 
         # 1초마다 시간 체크
         time.sleep(1)
-
-if __name__ == '__main__':
-    main()
 
 if __name__ == '__main__':
     main()
