@@ -3,7 +3,7 @@ import requests
 from datetime import datetime
 
 # ★ 여기에 디스코드 채널 웹훅 URL을 입력하세요!
-DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1577625214895005807/xFiLBxMDPsO0DRuiDu-lhfSLAQMGu8YYib1TcJ-291kUaMqUTRr_aXN-nO6CO726jDcp"
+DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1577634537880428654/_YuM31jcSfwo9-laEBSK7maG1kemipihfGw8YQFnDpfGzPQAVFPsgWwku0B3YqJBEWKt"
 
 def send_discord_webhook(message):
     """디스코드 웹훅으로 메시지를 전송하는 함수"""
