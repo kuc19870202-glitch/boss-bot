@@ -1,9 +1,12 @@
 import time
 import requests
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
-# ★ 여기에 디스코드 채널 웹훅 URL을 입력하세요!
+# ★ [필수] 디스코드 채널 웹훅 URL을 여기에 입력하세요!
 DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1577634537880428654/_YuM31jcSfwo9-laEBSK7maG1kemipihfGw8YQFnDpfGzPQAVFPsgWwku0B3YqJBEWKt"
+
+# 한국 표준시(KST, UTC+9) 설정
+KST = timezone(timedelta(hours=9))
 
 def send_discord_webhook(message):
     """디스코드 웹훅으로 메시지를 전송하는 함수"""
@@ -11,11 +14,12 @@ def send_discord_webhook(message):
         print(f"[웹훅 미설정] {message}")
         return
     try:
-        requests.post(DISCORD_WEBHOOK_URL, json={"content": message, "tts": True}, timeout=5)
+        # tts=True 옵션을 통해 디스코드 자체 음성 읽기 기능 활용 가능 (원치 않으면 제거 가능)
+        requests.post(DISCORD_WEBHOOK_URL, json={"content": message}, timeout=5)
     except Exception as e:
         print(f"웹훅 전송 에러: {e}")
 
-# 보스 데이터베이스 (키와 문자열에 따옴표가 올바르게 적용됨)
+# 보스 데이터베이스 (따옴표와 파이썬 딕셔너리 문법이 완벽히 적용됨)
 BOSS_DATA = [
     { "id": 1, "name": "바포메트", "days": [0,1,2,3,4,5,6], "times": ["08:00", "20:00"] },
     { "id": 2, "name": "데스나이트", "days": [1,3,6], "times": ["04:00", "13:00", "21:00"] },
@@ -23,7 +27,7 @@ BOSS_DATA = [
     { "id": 4, "name": "커츠(본토)", "days": [1,3,5], "times": ["10:00", "22:00"] },
     { "id": 5, "name": "피닉스", "days": [1,5,0], "times": ["15:00", "23:00"] },
     { "id": 6, "name": "거대 여왕개미", "days": [2,4,0], "times": ["12:00", "20:00"] },
-    { "id": 7, "name": "카스파", "days": [0,1,2,3,4,5,6], "times": ["01:09", "05:00", "09:00", "13:00", "17:00", "21:00"] },
+    { "id": 7, "name": "카스파", "days": [0,1,2,3,4,5,6], "times": ["01:00", "05:00", "09:00", "13:00", "17:00", "21:00"] },
     { "id": 8, "name": "네크로맨서", "days": [0,1,2,3,4,5,6], "times": ["02:00", "06:00", "10:00", "14:00", "18:00", "22:00"] },
     { "id": 9, "name": "베레스", "days": [0,1,2,3,4,5,6], "times": ["04:00", "16:00"] },
     { "id": 10, "name": "거인 모닝스타", "days": [2,4], "times": ["09:00", "19:00"] },
@@ -82,11 +86,12 @@ def get_next_spawn(boss, now):
     return best_date, best_time_str
 
 def main():
-    print("ㅋㅋ서버 백그라운드 보스 알림 봇이 시작되었습니다")
+    print("보스 알림 봇이 시작되었습니다")
     send_discord_webhook("보스 알림 봇이 켜졌습니다")
 
     while True:
-        now = datetime.now()
+        # 한국 시간(KST)을 기준으로 현재 시간 산출
+        now = datetime.now(KST).replace(tzinfo=None)
         
         for boss in BOSS_DATA:
             next_date, time_str = get_next_spawn(boss, now)
@@ -96,22 +101,25 @@ def main():
             diff_sec = int((next_date - now).total_seconds())
             
             key_5m = f"{boss['id']}_{int(next_date.timestamp())}_5m"
-            key_1m = f"{boss['id']}_{int(next_date.timestamp())}_1m"
+            key_0m = f"{boss['id']}_{int(next_date.timestamp())}_0m"
             
             # 5분 전 (300초) 알림
             if diff_sec == 300 and key_5m not in alerted_keys:
                 alerted_keys.add(key_5m)
-                msg = f"[{boss["name"]}] 출현 5분 전입니다"
+                msg = f"[{boss['name']}]출현 5분 전 입니다! ({time_str})"
                 send_discord_webhook(msg)
                 
-            # 정각 (60초 이내) 알림
+            # 정각 (1초 이내) 알림
             elif 0 <= diff_sec <= 2 and key_0m not in alerted_keys:
                 alerted_keys.add(key_0m)
-                msg = f"[{boss["name"]}]보스가 출현했습니다"
+                msg = f"[{boss['name']}]보스가 출현 했습니다"
                 send_discord_webhook(msg)
 
         # 1초마다 시간 체크
         time.sleep(1)
+
+if __name__ == '__main__':
+    main()
 
 if __name__ == '__main__':
     main()
