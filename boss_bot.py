@@ -9,13 +9,17 @@ DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1577634537880428654/_YuM
 KST = timezone(timedelta(hours=9))
 
 def send_discord_webhook(message):
-    """디스코드 웹훅으로 메시지를 전송하는 함수"""
+    """디스코드 웹훅으로 메시지를 전송하며, tts=True를 통해 음성으로 읽어줍니다."""
     if not DISCORD_WEBHOOK_URL or "여기에" in DISCORD_WEBHOOK_URL:
         print(f"[웹훅 미설정] {message}")
         return
     try:
-        # tts=True 옵션을 통해 디스코드 자체 음성 읽기 기능 활용 가능 (원치 않으면 제거 가능)
-        requests.post(DISCORD_WEBHOOK_URL, json={"content": message}, timeout=5)
+        # "tts": True 옵션 추가 (디스코드 채널에서 음성으로 읽어줌)
+        payload = {
+            "content": message,
+            "tts": True
+        }
+        requests.post(DISCORD_WEBHOOK_URL, json=payload, timeout=5)
     except Exception as e:
         print(f"웹훅 전송 에러: {e}")
 
@@ -27,7 +31,7 @@ BOSS_DATA = [
     { "id": 4, "name": "커츠(본토)", "days": [1,3,5], "times": ["10:00", "22:00"] },
     { "id": 5, "name": "피닉스", "days": [1,5,0], "times": ["15:00", "23:00"] },
     { "id": 6, "name": "거대 여왕개미", "days": [2,4,0], "times": ["12:00", "20:00"] },
-    { "id": 7, "name": "카스파", "days": [0,1,2,3,4,5,6], "times": ["01:00", "05:00", "09:00", "13:00", "17:00", "21:00"] },
+    { "id": 7, "name": "카스파", "days": [0,1,2,3,4,5,6], "times": ["01:20", "05:00", "09:00", "13:00", "17:00", "21:00"] },
     { "id": 8, "name": "네크로맨서", "days": [0,1,2,3,4,5,6], "times": ["02:00", "06:00", "10:00", "14:00", "18:00", "22:00"] },
     { "id": 9, "name": "베레스", "days": [0,1,2,3,4,5,6], "times": ["04:00", "16:00"] },
     { "id": 10, "name": "거인 모닝스타", "days": [2,4], "times": ["09:00", "19:00"] },
