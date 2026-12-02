@@ -110,13 +110,13 @@ def main():
             # 5분 전 (300초) 알림
             if diff_sec == 300 and key_5m not in alerted_keys:
                 alerted_keys.add(key_5m)
-                msg = f"⚠️ [{boss['name']}] 출현 5분 전입니다! ({time_str})"
+                msg = f" [{boss['name']}] 출현 5분 전입니다! ({time_str})"
                 send_discord_webhook(msg)
                 
             # 1분 전 (60초) 알림
             elif diff_sec == 60 and key_1m not in alerted_keys:
                 alerted_keys.add(key_1m)
-                msg = f"🚨 [{boss['name']}] 출현 1분 전입니다! 준비하세요!"
+                msg = f" [{boss['name']}] 출현 1분 전입니다! 준비하세요!"
                 send_discord_webhook(msg)
 
         # 1초마다 시간 체크
