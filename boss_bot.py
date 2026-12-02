@@ -11,7 +11,7 @@ def send_discord_webhook(message):
         print(f"[웹훅 미설정] {message}")
         return
     try:
-        requests.post(DISCORD_WEBHOOK_URL, json={"content": message}, timeout=5)
+        requests.post(DISCORD_WEBHOOK_URL, json={"content": message, "tts": True}, timeout=5)
     except Exception as e:
         print(f"웹훅 전송 에러: {e}")
 
