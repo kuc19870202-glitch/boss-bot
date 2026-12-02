@@ -96,12 +96,12 @@ def main():
             diff_sec = int((next_date - now).total_seconds())
             
             key_5m = f"{boss['id']}_{int(next_date.timestamp())}_5m"
-            key_0m = f"{boss['id']}_{int(next_date.timestamp())}_0m"
+            key_1m = f"{boss['id']}_{int(next_date.timestamp())}_1m"
             
             # 5분 전 (300초) 알림
             if diff_sec == 300 and key_5m not in alerted_keys:
                 alerted_keys.add(key_5m)
-                msg = f"[{boss["name"]}] 출현 5분 전입니다 ({time_str})"
+                msg = f"[{boss["name"]}] 출현 5분 전입니다"
                 send_discord_webhook(msg)
                 
             # 정각 (60초 이내) 알림
